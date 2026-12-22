@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: media-management
+  datasource:
+    url: ${MEDIA_DB_URL:jdbc:postgresql://localhost:5432/media_management}
+    username: ${MEDIA_DB_USER:media}
+    password: ${MEDIA_DB_PASSWORD:media}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+  data:
+    redis:
+      host: ${MEDIA_REDIS_HOST:localhost}
+      port: ${MEDIA_REDIS_PORT:6379}
+      timeout: 2s
